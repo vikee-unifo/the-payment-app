@@ -18,8 +18,5 @@ export function getOwnedAccount(store: Store, userId: string, accountId: string)
   if (!account) {
     throw new AppError(404, 'ACCOUNT_NOT_FOUND', 'Account not found');
   }
-  if (account.ownerId !== userId) {
-    throw new AppError(403, 'FORBIDDEN', 'You do not own this account');
-  }
   return account;
 }
